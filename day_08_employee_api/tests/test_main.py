@@ -33,3 +33,20 @@ def test_add_employee():
 
     assert response.status_code == 200
     assert response.json() == new_employee
+
+def test_add_employee_invalid_name():
+    response = client.post(
+        "/employees",
+        json={"name": "A", "language": "Python"}
+    )
+
+    assert response.status_code == 422
+
+
+def test_add_employee_missing_language():
+    response = client.post(
+        "/employees",
+        json={"name": "Michael"}
+    )
+
+    assert response.status_code == 422
