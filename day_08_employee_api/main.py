@@ -18,11 +18,11 @@ def home():
     return {"message": "Welcome to the Engineering Employee API"}
 
 
-@app.get("/employees")
+@app.get("/employees", response_model=list[Employee])
 def get_employees():
     return employees
 
-@app.post("/employees")
+@app.post("/employees", response_model=Employee, status_code=201)
 def add_employee(employee: Employee):
     employees.append(employee.model_dump())
     return employee
